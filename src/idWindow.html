@@ -1,0 +1,55 @@
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';">
+  <title>UUID</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/titleBar.css">
+  <link rel="stylesheet" href="styles/idWindow.css">
+</head>
+
+<body>
+  <div id="app-container">
+    <section id="title-bar">
+      <div id="app-logo">
+        <img id="nerd-logo" src="assets/images/nerd.png" alt="Nerd">
+        <p id="app-name">Nerd Overlay</p>
+        <p id="version"></p>
+      </div>
+
+      <div id="title-bar-icons">
+        <div id="minimize-window-btn">
+          <img src="assets/images/icons/minimize-button.svg" alt="Minimize button">
+        </div>
+        <div id="close-window-btn">
+          <img src="assets/images/icons/close-button.svg" alt="Close button">
+        </div>
+      </div>
+
+    </section>
+
+    <div id="container">
+      <div id="id-container">
+        <h3>Acesso não autorizado</h3>
+        <p id="access-subtitle">Envie seu ID para solicitar acesso ao aplicativo.</p>
+
+        <div id="id-box">
+          <span id="id-label">Seu ID</span>
+          <div id="id-value-container">
+            <span id="id-value"></span>
+            <button id="copy-id" title="Copiar ID">
+              <span id="copy-id-text">Copiar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./frontend/idWindow.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,785 @@
+/* Container principal */
+#container {
+  padding: 5px;
+}
+
+/* ============================================
+   PROCESS SELECTOR
+   ============================================ */
+
+#process-selector {
+  user-select: none;
+}
+
+.selector-title {
+  text-align: center;
+  color: #bebebe;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.selector-toolbar {
+  display: flex;
+  margin-bottom: 0.4rem;
+}
+
+.selector-refresh-btn {
+  width: 100%;
+  background: rgba(40, 40, 40, 0.8);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #aaa;
+  font-family: 'Minecraftia', monospace;
+  font-size: 0.65rem;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  transition: 0.15s;
+  pointer-events: auto;
+}
+
+.selector-refresh-btn:hover {
+  border-color: var(--dark-aqua);
+  color: var(--aqua);
+}
+
+#process-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: rgba(15, 15, 15, 0.5);
+  margin-bottom: 0.4rem;
+}
+
+#process-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#process-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#process-list::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 3px;
+}
+
+#process-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dark-aqua);
+}
+
+.process-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  pointer-events: auto;
+}
+
+.process-item:last-child {
+  border-bottom: none;
+}
+
+.process-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.process-item.selected {
+  background: rgba(0, 170, 170, 0.2);
+  border-left: 2px solid var(--dark-aqua);
+  padding-left: calc(0.5rem - 2px);
+}
+
+.process-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.process-title {
+  font-size: 0.7rem;
+  color: #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.process-name {
+  font-size: 0.5rem;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selector-action-btn {
+  width: 100%;
+  background: var(--dark-aqua);
+  border: none;
+  border-radius: 4px;
+  color: #111;
+  font-family: 'Minecraftia', monospace;
+  font-size: 0.65rem;
+  padding: 0.35rem;
+  cursor: pointer;
+  transition: 0.15s;
+  pointer-events: auto;
+  text-shadow: none;
+}
+
+.selector-action-btn:hover:not(:disabled) {
+  background: var(--aqua);
+}
+
+.selector-action-btn:disabled {
+  background: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.error-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+
+.selector-action-btn.defender-btn {
+  width: auto;
+  background: rgba(255, 170, 0, 0.2);
+  border: 1px solid #ffaa00;
+  color: #ffaa00;
+  padding: 0.35rem 0.8rem;
+}
+
+.selector-action-btn.defender-btn:hover:not(:disabled) {
+  background: rgba(255, 170, 0, 0.3);
+  color: #ffcc44;
+}
+
+.selector-action-btn.defender-btn:disabled {
+  background: rgba(255, 170, 0, 0.1);
+  border-color: #aa7700;
+  color: #aa7700;
+  cursor: wait;
+}
+
+.selector-action-btn.back-btn {
+  width: auto;
+  background: rgba(255, 255, 255, 0.1);
+  color: #bebebe;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  padding: 0.3rem 0.7rem;
+}
+
+.selector-action-btn.back-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.process-loading,
+.process-empty {
+  text-align: center;
+  padding: 1rem;
+  color: #888;
+  font-size: 0.6rem;
+}
+
+.process-loading .waiting-dots::after {
+  content: '...';
+  animation: dots 1s steps(3, end) infinite;
+}
+
+/* Mensagem inicial */
+#initial-message {
+  font-size: 0.8rem;
+  line-height: 1.8;
+  padding: 5px 8px 0px;
+}
+
+#initial-message p {
+  margin-bottom: 0.7rem;
+}
+
+/* Tabela de jogadores - Info básica */
+.basic-info-container {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.basic-info-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player-head-wrapper {
+  display: grid;
+  box-shadow: 4px 4px 10px -6px #000000;
+  min-width: 20px;
+}
+
+.player-head {
+  width: 20px;
+  height: 20px;
+  grid-area: 1/1;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.skeleton {
+  grid-area: 1/1;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.team-color {
+  font-weight: bold;
+}
+
+.player-name {
+  margin-right: 1px;
+}
+
+.player-name.clickable {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.player-name.clickable:hover {
+  color: var(--dark-aqua);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.nicked {
+  color: var(--aqua);
+}
+
+.careful:hover {
+  color: black;
+}
+
+/* Loading */
+#loading-container {
+  padding: 4px 0px 0px 8px;
+}
+
+#loading-container p {
+  color: var(--dark-aqua);
+  font-size: 0.8rem;
+  animation: colorOscillation 1.5s linear infinite;
+}
+
+@keyframes colorOscillation {
+  0% {
+    color: #00aaaa;
+  }
+  50% {
+    color: #006a6a;
+  }
+  100% {
+    color: #00aaaa;
+  }
+}
+
+#dots::after {
+  content: '...';
+  animation: dots 1s steps(3, end) infinite;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    content: '';
+  }
+  40% {
+    content: '.';
+  }
+  60% {
+    content: '..';
+  }
+  80%,
+  100% {
+    content: '...';
+  }
+}
+
+/* Estados de mensagem */
+.injection-state.hidden {
+  display: none;
+}
+
+/* Estados de injeção */
+.injection-state {
+  text-align: center;
+}
+
+#initial-message {
+  padding-top: 0.8rem;
+}
+
+.state-text {
+  color: #bebebe;
+  margin: 0;
+}
+
+.waiting-dots::after {
+  content: '...';
+}
+
+/* Debug log container (live injection logs) */
+.debug-log-container {
+  margin-top: 0.4rem;
+  text-align: left;
+  padding: 0 0.5rem;
+}
+
+.debug-log-line {
+  color: var(--dark-aqua);
+  font-size: 0.55rem;
+  margin: 0;
+  line-height: 1.25;
+  word-break: break-all;
+  opacity: 0.85;
+}
+
+.debug-log-line:last-child::after {
+  content: '\25AE';
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink-cursor 0.8s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Status da injeção (erro) */
+#injection-status {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.55rem;
+  margin-top: 0.3rem;
+  color: #ff5555;
+}
+
+#ready-text,
+.ready-text {
+  color: #bebebe;
+  margin-bottom: 0.4rem;
+}
+
+#log-path,
+.log-path {
+  color: var(--dark-aqua);
+  font-size: 0.65rem;
+  word-break: break-all;
+}
+
+.key {
+  color: var(--yellow);
+}
+
+/* Mensagem de Rate Limit (429) */
+.rate-limit-message {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.rate-limit-title {
+  color: #ffaa00;
+  font-size: 0.85rem;
+  margin: 0 0 0.4rem 0;
+  text-shadow: 2px 2px 2px #111111;
+}
+
+.rate-limit-desc {
+  color: #888;
+  font-size: 0.65rem;
+  margin: 0 0 0.6rem 0;
+  text-shadow: 1px 1px 1px #111111;
+}
+
+.rate-limit-timer {
+  color: #bebebe;
+  font-size: 0.75rem;
+  margin: 0;
+  text-shadow: 2px 2px 1px #111111;
+}
+
+.rate-limit-timer .countdown {
+  color: var(--aqua);
+  font-weight: bold;
+}
+
+/* Mensagem de erro de API */
+.api-error-message {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.api-error-title {
+  color: #ff5555;
+  font-size: 0.85rem;
+  margin: 0 0 0.4rem 0;
+  text-shadow: 2px 2px 2px #111111;
+}
+
+.api-error-desc {
+  color: #888;
+  font-size: 0.65rem;
+  margin: 0 0 0.6rem 0;
+  text-shadow: 1px 1px 1px #111111;
+}
+
+.api-error-hint {
+  color: #bebebe;
+  font-size: 0.7rem;
+  margin: 0;
+  text-shadow: 2px 2px 1px #111111;
+}
+
+/* Mensagem "Pressione J para atualizar" */
+#press-j-message {
+  text-align: center;
+  padding: 0.8rem 0;
+}
+
+#press-j-message .state-text {
+  color: #bebebe;
+  margin: 0;
+}
+
+/* Update Progress */
+#update-section {
+  padding: 15px;
+  text-align: center;
+}
+
+#update-text {
+  color: #bebebe;
+  margin-bottom: 12px;
+}
+
+#update-dots::after {
+  content: '...';
+  animation: dots 1.5s steps(3, end) infinite;
+}
+
+#progress-container {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--dark-aqua);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+#progress-percent {
+  color: var(--aqua);
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+/* Jogadores destacados */
+.highlighted-row {
+  background-color: rgba(220, 60, 60, 0.45) !important;
+}
+
+/* Popup de muitos jogadores */
+#too-many-players-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgb(20, 20, 20);
+  border: 1px solid var(--dark-aqua);
+  border-radius: 6px;
+  padding: 10px 16px;
+  text-align: center;
+  z-index: 9999;
+  opacity: 0;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+#too-many-players-popup.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+#too-many-players-popup p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #ddd;
+  white-space: nowrap;
+}
+
+#too-many-players-popup .count {
+  color: var(--yellow);
+}
+
+#too-many-players-popup .max {
+  color: var(--aqua);
+}
+
+#too-many-players-popup .sub {
+  font-size: 0.65rem;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+/* Popup de atualização */
+#update-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgb(20, 20, 20);
+  border: 1px solid var(--aqua);
+  border-radius: 6px;
+  padding: 12px 18px;
+  text-align: center;
+  z-index: 10000;
+  opacity: 0;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  min-width: 320px;
+  user-select: none;
+}
+
+#update-popup.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+#update-popup-title {
+  margin: 0 0 4px 0;
+  font-size: 0.8rem;
+  color: var(--aqua);
+  text-shadow: 2px 2px 1px #111111;
+}
+
+#update-popup-version {
+  margin: 0 0 8px 0;
+  font-size: 0.65rem;
+  color: #888;
+  text-shadow: 2px 2px 1px #111111;
+}
+
+#update-popup-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+#update-popup-buttons button {
+  font-family: 'Minecraftia', monospace;
+  font-size: 0.65rem;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  pointer-events: auto;
+}
+
+#btn-update-now {
+  background-color: var(--dark-aqua);
+  color: #111;
+  text-shadow: none;
+}
+
+#btn-update-now:hover {
+  background-color: var(--aqua);
+}
+
+#btn-update-later {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #bebebe;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+#btn-update-later:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ============================================
+   NOTIFICATION POPUP (Sistema reutilizável)
+   ============================================ */
+#notification-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgb(20, 20, 20);
+  border: 1px solid var(--notification-border, var(--aqua));
+  border-radius: 6px;
+  padding: 12px 16px;
+  z-index: 10001;
+  opacity: 0;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  min-width: 320px;
+  max-width: 450px;
+  user-select: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+#notification-popup.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.notification-icon {
+  font-size: 1rem;
+  color: var(--notification-color, var(--aqua));
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--notification-color, var(--aqua));
+  text-shadow: 2px 2px 1px #111111;
+  word-break: break-word;
+}
+
+.notification-message {
+  margin: 4px 0 0 0;
+  font-size: 0.65rem;
+  color: #aaa;
+  text-shadow: 1px 1px 1px #111111;
+  word-break: break-word;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 0.7rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  color: #fff;
+}
+
+/* Tipos de notificação */
+#notification-popup.notification-success {
+  border-color: #55ff55;
+}
+
+#notification-popup.notification-success .notification-icon,
+#notification-popup.notification-success .notification-title {
+  color: #55ff55;
+}
+
+#notification-popup.notification-warning {
+  border-color: #ffaa00;
+}
+
+#notification-popup.notification-warning .notification-icon,
+#notification-popup.notification-warning .notification-title {
+  color: #ffaa00;
+}
+
+#notification-popup.notification-error {
+  border-color: #ff5555;
+}
+
+#notification-popup.notification-error .notification-icon,
+#notification-popup.notification-error .notification-title {
+  color: #ff5555;
+}
+
+#notification-popup.notification-info {
+  border-color: var(--aqua);
+}
+
+#notification-popup.notification-info .notification-icon,
+#notification-popup.notification-info .notification-title {
+  color: var(--aqua);
+}
+
+/* ============================================
+   TOOLTIPS (Ícones da tabela)
+   ============================================ */
+.icon-tooltip {
+  position: relative;
+  cursor: default;
+  pointer-events: auto;
+}
+
+.icon-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgb(20, 20, 20);
+  border: 1px solid var(--dark-aqua);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.6rem;
+  color: #ddd;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 9999;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  text-shadow: 1px 1px 1px #111;
+}
+
+.icon-tooltip:hover::after {
+  opacity: 1;
+}

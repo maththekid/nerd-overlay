@@ -1,0 +1,61 @@
+#title-bar {
+  font-family: 'Minecraftia', sans-serif;
+  -webkit-app-region: drag;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: bold;
+
+  background-color: rgb(15, 15, 15);
+}
+
+#app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 10px;
+}
+
+#nerd-logo {
+  max-width: 24px;
+}
+
+#version {
+  color: #919191;
+}
+
+#gameMode-container {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+  gap: 6px;
+}
+
+#gameMode-icon {
+  max-width: 24px;
+}
+
+#title-bar-icons {
+  display: flex;
+  align-items: center;
+}
+
+#close-window-btn,
+#minimize-window-btn,
+#settings-button,
+#search-button {
+  -webkit-app-region: no-drag;
+  transition: 0.15s;
+  padding: 9px 14px;
+}
+
+#minimize-window-btn:hover,
+#settings-button:hover,
+#search-button:hover {
+  background-color: #2a2a2a;
+}
+
+#close-window-btn:hover {
+  background-color: var(--close-button-hover-color);
+}

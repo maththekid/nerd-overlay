@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';">
+    <title>Erro - Nerd Overlay</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/errorWindow.css">
+</head>
+
+<body>
+    <div id="error-container">
+        <div id="error-content">
+            <div id="error-icon">✕</div>
+
+            <div id="error-info">
+                <h1 id="error-title">Erro</h1>
+                <p id="error-message">Ocorreu um erro inesperado.</p>
+            </div>
+
+            <div id="error-details-container" class="hidden">
+                <p id="error-details"></p>
+            </div>
+
+            <div id="error-buttons">
+                <button id="btn-retry">Tentar novamente</button>
+                <button id="btn-close">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./frontend/errorWindow.js"></script>
+</body>
+
+</html>

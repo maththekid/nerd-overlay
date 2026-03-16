@@ -1,0 +1,731 @@
+/* Modal de Pesquisa de Jogador */
+
+#close-search-modal-icon {
+  -webkit-app-region: no-drag;
+  transition: 0.15s;
+  padding: 9px 14px;
+}
+
+#close-search-modal-icon:hover {
+  background-color: var(--close-button-hover-color);
+}
+
+#search-modal-container {
+  visibility: hidden;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 10px;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#search-modal-container.modal-open {
+  visibility: visible;
+  pointer-events: auto;
+  animation: fadeInBackdrop 0.2s forwards;
+}
+
+#search-modal-container.modal-closing {
+  visibility: visible;
+  pointer-events: none;
+  animation: fadeOutBackdrop 0.15s forwards;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes fadeOutBackdrop {
+  from {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+#search-modal {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 115%;
+  background-color: rgb(20, 20, 20);
+  border-radius: 10px;
+  width: 450px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  position: absolute;
+  right: -450px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#search-modal-container.modal-open #search-modal {
+  animation: showRight 0.18s ease-out forwards;
+  pointer-events: auto;
+}
+
+#search-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+#search-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#search-modal::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 3px;
+}
+
+#search-modal::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dark-aqua);
+}
+
+#search-modal-container.modal-closing #search-modal {
+  animation: hideRight 0.12s ease-in forwards;
+}
+
+@keyframes showRight {
+  from {
+    opacity: 0;
+    right: -450px;
+  }
+  to {
+    opacity: 1;
+    right: 0;
+  }
+}
+
+@keyframes hideRight {
+  from {
+    opacity: 1;
+    right: 0;
+  }
+  to {
+    opacity: 0;
+    right: -450px;
+  }
+}
+
+#close-search-modal-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+#search-modal-content {
+  -webkit-app-region: no-drag;
+  padding: 10px 15px 15px;
+  overflow-x: hidden;
+}
+
+/* Título */
+#search-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #333;
+  box-shadow: 0 1px 0 rgba(255, 255, 85, 0.05);
+}
+
+#search-icon {
+  font-size: 1.3rem;
+  color: var(--dark-aqua);
+}
+
+#search-title h2 {
+  font-family: 'Minecraftia', sans-serif;
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Input de pesquisa */
+#search-input-area {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#search-player-input {
+  flex: 1;
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  background-color: rgba(30, 30, 30, 0.8);
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-app-region: no-drag;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  cursor: text;
+}
+
+#search-player-input:focus {
+  border-color: var(--dark-aqua);
+  box-shadow: 0 0 8px rgba(255, 255, 85, 0.08);
+}
+
+#search-player-input::placeholder {
+  color: #666;
+}
+
+#search-player-btn {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.7rem;
+  padding: 0.6rem 1rem;
+  background-color: #1a6b6b;
+  border: 1px solid var(--dark-aqua);
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-app-region: no-drag;
+}
+
+#search-player-btn:hover {
+  background-color: var(--dark-aqua);
+}
+
+#search-player-btn:active {
+  transform: scale(0.97);
+}
+
+#search-player-btn:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+/* Resultado da pesquisa */
+#search-result {
+  min-height: 100px;
+}
+
+/* Loading */
+.search-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  gap: 1rem;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid rgba(0, 170, 170, 0.15);
+  border-top-color: var(--dark-aqua);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  color: #888;
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.75rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Erro */
+.search-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  color: #ff5555;
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.75rem;
+  text-align: center;
+  text-shadow: 2px 2px 1px #111111;
+}
+
+.search-error::before {
+  content: '✕';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ff5555;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Card do jogador */
+.player-profile {
+  background-color: rgba(30, 30, 30, 0.6);
+  border: 1px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Header do perfil */
+.profile-header {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid #333;
+  border-radius: 8px 0 0 0;
+}
+
+.profile-skin-wrapper {
+  display: grid;
+  width: 80px;
+  height: 80px;
+}
+
+.profile-skin {
+  grid-area: 1/1;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 85, 0.04);
+  background-color: transparent;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.profile-skin-skeleton {
+  grid-area: 1/1;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.profile-main-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.profile-name {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-name .clan-tag {
+  font-size: inherit;
+}
+
+.profile-status {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.profile-status.online {
+  color: #55ff55;
+}
+
+.profile-status.offline {
+  color: #888;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.online {
+  background-color: #55ff55;
+}
+
+.status-dot.offline {
+  background-color: #666;
+}
+
+.profile-account-type {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.65rem;
+  color: #888;
+}
+
+/* Informações do perfil */
+.profile-info {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.profile-info-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0.5rem 0.8rem;
+}
+
+.profile-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.profile-info-item .label {
+  font-family: 'Minecraftia', sans-serif;
+  color: #888;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.profile-info-item .value {
+  color: #fff;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-info-item .value.muted {
+  color: #ff6b6b;
+}
+
+.profile-info-item .value.banned {
+  color: #ff4444;
+}
+
+/* Stats sections */
+.profile-stats {
+  padding: 0.8rem 1rem;
+}
+
+.stats-section {
+  margin-bottom: 1rem;
+}
+
+.stats-section:last-child {
+  margin-bottom: 0;
+}
+
+.stats-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #444;
+}
+
+.stats-header img {
+  width: 20px;
+  height: 20px;
+}
+
+.stats-header h3 {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.85rem;
+  color: var(--dark-aqua);
+  margin: 0;
+}
+
+.stats-level {
+  font-family: 'Minecraftia', sans-serif;
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.stats-playtime {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.65rem;
+  color: #888;
+  margin-left: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid #444;
+}
+
+.stats-playtime .playtime-label {
+  font-size: 0.7rem;
+}
+
+.stats-playtime .playtime-value {
+  color: #aaa;
+}
+
+/* Tabs de submodos */
+.submode-tabs {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.submode-tab {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.6rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #444;
+  background: transparent;
+  color: #888;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.submode-tab:hover {
+  border-color: var(--dark-aqua);
+  color: var(--dark-aqua);
+}
+
+.submode-tab.active {
+  background: var(--dark-aqua);
+  border-color: var(--dark-aqua);
+  color: #000;
+  box-shadow: 0 0 8px rgba(255, 255, 85, 0.1);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem 1rem;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  padding: 0.2rem 0;
+}
+
+.stat-item .stat-label {
+  font-family: 'Minecraftia', sans-serif;
+  color: #888;
+}
+
+.stat-item .stat-value {
+  font-family: 'Minecraftia', sans-serif;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Badges/Tags especiais */
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.badge.muted {
+  background-color: rgba(255, 107, 107, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.badge.banned {
+  background-color: rgba(255, 68, 68, 0.2);
+  color: #ff4444;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+.badge.banned-player {
+  background-color: rgba(170, 0, 0, 0.3);
+  color: #ff2222;
+  border: 1px solid rgba(170, 0, 0, 0.5);
+}
+
+.badge.best-tag {
+  background-color: rgba(40, 40, 40, 0.8);
+  border: 1px solid currentColor;
+}
+
+/* Discord copiável */
+.discord-wrapper {
+  display: flex;
+  max-width: 100%;
+}
+
+.discord-copyable {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  max-width: 100%;
+}
+
+.discord-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-icon {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  opacity: 0.6;
+  margin-left: 3px;
+}
+
+.discord-copyable:hover {
+  color: var(--dark-aqua);
+}
+
+.discord-copyable:hover .copy-icon {
+  opacity: 1;
+}
+
+.discord-copyable.copied {
+  color: #55ff55;
+}
+
+/* ========================================
+   MODAL DE PERFIL RÁPIDO (CENTRALIZADO)
+   ======================================== */
+
+#player-modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  -webkit-app-region: no-drag;
+}
+
+#player-modal-container.modal-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#player-modal {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 115%;
+  background-color: rgb(20, 20, 20);
+  border-radius: 8px;
+  width: 420px;
+  max-height: 85%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  position: relative;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  border: 1px solid #333;
+}
+
+#player-modal-container.modal-open #player-modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+#player-modal::-webkit-scrollbar {
+  width: 5px;
+}
+
+#player-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#player-modal::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 3px;
+}
+
+#player-modal::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+#close-player-modal {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+
+#close-player-modal:hover {
+  opacity: 1;
+}
+
+#close-player-modal img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#player-modal-content {
+  padding: 0;
+}
+
+/* Remove fundo/borda duplicado do player-profile dentro do player-modal */
+#player-modal-content .player-profile {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+#player-modal-content .profile-header {
+  border-radius: 0;
+}

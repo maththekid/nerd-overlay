@@ -1,0 +1,301 @@
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; connect-src 'self' https://mush.com.br; img-src 'self' https://visage.surgeplay.com/; style-src 'self' 'unsafe-inline';">
+  <title>Nerd Overlay</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/titleBar.css">
+  <link rel="stylesheet" href="styles/overlay.css">
+  <link rel="stylesheet" href="styles/settingsModal.css">
+  <link rel="stylesheet" href="styles/searchModal.css">
+</head>
+
+<body>
+  <div id="app-container">
+    <section id="title-bar">
+      <div id="app-logo">
+        <img id="nerd-logo" src="assets/images/nerd.png" alt="Nerd">
+        <p id="app-name">Nerd Overlay</p>
+        <p id="version"></p>
+      </div>
+
+      <div id="title-bar-icons">
+        <div id="gameMode-container">
+          <img id="gameMode-icon" src="">
+          <p id="gameMode"></p>
+        </div>
+        <div id="search-button">
+          <img src="assets/images/icons/search.svg" alt="Search">
+        </div>
+        <div id="settings-button">
+          <img src="assets/images/icons/settings-button.svg" alt="Settings">
+        </div>
+        <div id="minimize-window-btn">
+          <img src="assets/images/icons/minimize-button.svg" alt="Minimize">
+        </div>
+        <div id="close-window-btn">
+          <img src="assets/images/icons/close-button.svg" alt="Close">
+        </div>
+      </div>
+
+    </section>
+
+    <div id="container">
+      <section id="initial-message">
+        <!-- Seletor de processo -->
+        <div id="process-selector" class="injection-state">
+          <p class="selector-title">Selecione o processo do <span class="key">Minecraft</span></p>
+          <div class="selector-toolbar">
+            <button id="refresh-processes" class="selector-refresh-btn" title="Atualizar lista">↻ Atualizar</button>
+          </div>
+          <div id="process-list"></div>
+          <button id="inject-btn" class="selector-action-btn" disabled>Injetar</button>
+        </div>
+
+        <!-- Estado: Injetando -->
+        <div id="injecting" class="injection-state hidden">
+          <p class="state-text">Injetando<span class="waiting-dots"></span></p>
+        </div>
+
+        <!-- Estado: DLL injetada, aguardando log -->
+        <div id="dll-injected" class="injection-state hidden">
+          <p class="state-text">DLL injetada! Aguardando inicialização completa<span class="waiting-dots"></span></p>
+          <div id="debug-log-container" class="debug-log-container"></div>
+        </div>
+
+        <!-- Estado: Erro na injeção -->
+        <div id="injection-error" class="injection-state hidden">
+          <p class="state-text" style="color: #ff5555;">Erro ao injetar a DLL</p>
+          <p id="injection-status" class="injection-status"></p>
+          <div class="error-actions">
+            <button id="fix-defender-btn" class="selector-action-btn defender-btn">Corrigir Windows Defender</button>
+            <button id="back-to-selector" class="selector-action-btn back-btn">Voltar</button>
+          </div>
+        </div>
+
+        <!-- Estado: Tudo pronto -->
+        <div id="ready-message" class="injection-state hidden">
+          <p class="ready-text">Pressione <span class="key">J</span> dentro do jogo para listar os jogadores!</p>
+          <p class="log-path" id="log-path"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="settings-modal-container">
+    <div id="settings-modal">
+      <div id="close-settings-modal-container">
+        <div id="close-settings-modal-icon">
+          <img src="./assets/images/icons/close-button.svg" alt="Close">
+        </div>
+      </div>
+
+      <div id="settings-modal-content">
+        <div id="settings-title">
+          <span id="settings-icon">⚙️</span>
+          <h2>Configurações</h2>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <h3>Mostrar/Ocultar Overlay</h3>
+          </div>
+          <div id="peek-keybind-area">
+            <div id="peek-keybind-text">...</div>
+            <button id="reset-keybind-btn">↺</button>
+          </div>
+          <p class="setting-hint">Clique e pressione uma tecla, ou segure uma combinação. <span class="hint-highlight">ESC</span> para salvar.</p>
+          <div id="keybind-feedback"></div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <h3>Modo de jogo</h3>
+          </div>
+          <div id="gameMode-dropdowns">
+            <div id="gameMode-dropdown" class="custom-dropdown">
+              <div class="dropdown-selected">
+                <img class="dropdown-icon" src="./assets/images/icons/bed.png" alt="">
+                <span class="dropdown-text">BEDWARS</span>
+                <span class="dropdown-arrow">▼</span>
+              </div>
+              <div class="dropdown-options">
+                <div class="dropdown-option" data-value="bedwars">
+                  <img src="./assets/images/icons/bed.png" alt="">
+                  <span>BEDWARS</span>
+                </div>
+                <div class="dropdown-option" data-value="skywars_r1">
+                  <img src="./assets/images/icons/skywars.png" alt="">
+                  <span>SKYWARS</span>
+                </div>
+              </div>
+            </div>
+            <div id="subMode-dropdown" class="custom-dropdown">
+              <div class="dropdown-selected">
+                <span class="dropdown-text">GERAL</span>
+                <span class="dropdown-arrow">▼</span>
+              </div>
+              <div class="dropdown-options" id="subMode-options">
+                <!-- Opções serão populadas dinamicamente -->
+              </div>
+            </div>
+          </div>
+          <p class="setting-hint">Escolha o modo e submodo para exibir as estatísticas.</p>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header setting-header-toggle">
+            <h3>Listar automaticamente</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="auto-list-toggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p class="setting-hint">Lista os jogadores ao trocar de sala, sem precisar pressionar <span
+              class="hint-highlight">J</span>.</p>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header setting-header-toggle">
+            <h3>Borderless Fullscreen</h3>
+            <div class="toggle-with-loader">
+              <span id="borderless-loader" class="toggle-loader hidden"></span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="borderless-toggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <p class="setting-hint">Remove bordas do Minecraft para usar a overlay por cima em tela cheia.</p>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <h3>Jogadores destacados</h3>
+            <span class="highlighted-count"></span>
+          </div>
+          <div id="highlighted-players-area">
+            <div id="highlighted-toolbar">
+              <div id="highlighted-add-wrapper">
+                <input type="text" id="highlighted-player-input" placeholder="Adicionar nicks...">
+                <button id="add-highlighted-btn" title="Adicionar">+</button>
+              </div>
+              <div id="highlighted-search-wrapper">
+                <img src="assets/images/icons/search.svg" alt="Pesquisar" class="search-icon">
+                <input type="text" id="highlighted-search-input" placeholder="Pesquisar">
+              </div>
+            </div>
+            <div id="highlighted-players-list"></div>
+            <div id="highlighted-actions">
+              <button id="copy-highlighted-btn" title="Copiar todos os nicks">Copiar</button>
+              <button id="clear-highlighted-btn" title="Limpar todos os nicks">Limpar</button>
+            </div>
+            <div id="confirm-clear-modal" class="confirm-modal hidden">
+              <div class="confirm-modal-content">
+                <p class="confirm-modal-title">Limpar lista?</p>
+                <p class="confirm-modal-message">Todos os nicks destacados serão removidos.</p>
+                <div class="confirm-modal-buttons">
+                  <button id="confirm-clear-cancel" class="confirm-btn-cancel">Cancelar</button>
+                  <button id="confirm-clear-confirm" class="confirm-btn-confirm">Limpar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="setting-hint">Adicione um ou vários nicks separando-os por vírgula ou espaço. Eles aparecerão em
+            <span class="hint-highlight-red">vermelho</span> na tabela. Clique em algum nick para copiá-lo.
+          </p>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <h3>Colunas visíveis</h3>
+          </div>
+          <div id="columns-grid">
+            <label class="column-checkbox">
+              <input type="checkbox" id="col-ws" checked>
+              <span>WS</span>
+            </label>
+            <label class="column-checkbox">
+              <input type="checkbox" id="col-fkdr" checked>
+              <span>FKDR</span>
+            </label>
+            <label class="column-checkbox">
+              <input type="checkbox" id="col-kdr" checked>
+              <span>KDR</span>
+            </label>
+            <label class="column-checkbox">
+              <input type="checkbox" id="col-wlr" checked>
+              <span>WLR</span>
+            </label>
+            <label class="column-checkbox">
+              <input type="checkbox" id="col-wins" checked>
+              <span>WINS</span>
+            </label>
+            <label class="column-checkbox">
+              <input type="checkbox" id="col-losses" checked>
+              <span>LOSSES</span>
+            </label>
+          </div>
+          <p class="setting-hint">Escolha quais estatísticas exibir na tabela.</p>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <h3>Opacidade</h3>
+          </div>
+          <div id="opacity-control">
+            <input type="range" id="opacity-slider" min="0" max="100" value="100">
+            <span id="opacity-value">100%</span>
+          </div>
+          <p class="setting-hint">Ajusta a transparência do fundo da overlay.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Pesquisa de Jogador -->
+  <div id="search-modal-container">
+    <div id="search-modal">
+      <div id="close-search-modal-container">
+        <div id="close-search-modal-icon">
+          <img src="./assets/images/icons/close-button.svg" alt="Close">
+        </div>
+      </div>
+
+      <div id="search-modal-content">
+        <div id="search-title">
+          <span id="search-icon">🔍</span>
+          <h2>Pesquisar Jogador</h2>
+        </div>
+
+        <div id="search-input-area">
+          <input type="text" id="search-player-input" placeholder="Digite o nick do jogador..." maxlength="16">
+          <button id="search-player-btn">Buscar</button>
+        </div>
+
+        <div id="search-result">
+          <!-- Resultado da pesquisa será inserido aqui -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Perfil Rápido (clique no nome do jogador) -->
+  <div id="player-modal-container">
+    <div id="player-modal">
+      <div id="close-player-modal">
+        <img src="./assets/images/icons/close-button.svg" alt="Close">
+      </div>
+      <div id="player-modal-content">
+        <!-- Conteúdo do perfil será inserido aqui -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./frontend/renderer.js"></script>
+</body>
+
+</html>

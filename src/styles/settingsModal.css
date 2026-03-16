@@ -1,0 +1,845 @@
+#close-settings-modal-icon {
+  -webkit-app-region: no-drag;
+  transition: 0.15s;
+  padding: 9px 14px;
+}
+
+#close-settings-modal-icon:hover {
+  background-color: var(--close-button-hover-color);
+}
+
+#settings-modal-container {
+  display: none;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 10px;
+  height: 100%;
+  width: 100%;
+
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+#settings-modal-container.modal-open {
+  display: block;
+  animation: fadeInBackdrop 0.2s forwards;
+}
+
+#settings-modal-container.modal-closing {
+  animation: fadeOutBackdrop 0.15s forwards;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes fadeOutBackdrop {
+  from {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+#settings-modal {
+  font-family: 'Reddit Mono', sans-serif;
+  font-size: 115%;
+
+  background-color: rgb(20, 20, 20);
+  border-radius: 10px;
+  width: 425px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+  position: absolute;
+  right: 0;
+
+  animation: showRight 0.18s ease-out;
+}
+
+/* Scrollbar minimalista */
+#settings-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+#settings-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#settings-modal::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 3px;
+}
+
+#settings-modal::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dark-aqua);
+}
+
+#settings-modal-container.modal-closing #settings-modal {
+  animation: hideRight 0.12s ease-in forwards;
+}
+
+#close-settings-modal-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+#close-settings-modal-icon {
+  /* Sem border-radius para o X ficar reto na ponta */
+}
+
+@keyframes showRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes hideRight {
+  from {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+}
+
+#settings-modal-content {
+  padding: 10px 15px 15px;
+}
+
+/* Título estilizado */
+#settings-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #333;
+}
+
+#settings-icon {
+  font-size: 1.3rem;
+  color: var(--dark-aqua);
+}
+
+#settings-title h2 {
+  font-family: 'Minecraftia', sans-serif;
+  color: #fff;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+/* Cards de configuração */
+.setting-card {
+  background-color: rgba(40, 40, 40, 0.6);
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+.setting-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.setting-header h3 {
+  font-family: 'Minecraftia', sans-serif;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Hint text */
+.setting-hint {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.hint-highlight {
+  color: var(--dark-aqua);
+  font-weight: bold;
+}
+
+.hint-highlight-red {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+/* Grid de colunas visíveis */
+#columns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.column-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #444;
+  border: 2px solid #333;
+  border-radius: 5px;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  transition: 0.2s;
+  user-select: none;
+}
+
+.column-checkbox:hover {
+  border-color: #555;
+  background-color: #4a4a4a;
+}
+
+.column-checkbox:has(input:checked) {
+  border-color: var(--dark-aqua);
+  background-color: rgba(0, 170, 170, 0.15);
+}
+
+.column-checkbox input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #666;
+  border-radius: 3px;
+  background-color: #333;
+  cursor: pointer;
+  position: relative;
+  transition: 0.15s;
+}
+
+.column-checkbox input[type='checkbox']:checked {
+  background-color: var(--dark-aqua);
+  border-color: var(--dark-aqua);
+}
+
+.column-checkbox input[type='checkbox']:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.column-checkbox span {
+  font-size: 0.8rem;
+  color: #ccc;
+}
+
+.column-checkbox:has(input:checked) span {
+  color: #fff;
+}
+
+/* Header com toggle à direita */
+.setting-header-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#peek-keybind-area {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#peek-keybind-text {
+  background-color: #6d6d6d;
+  border: 2px solid #333;
+  border-radius: 5px;
+  width: 160px;
+  user-select: none;
+  padding: 0.3rem 0.5rem;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 2px 2px 1px #111111;
+  transition: 0.2s;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+#peek-keybind-text:hover {
+  border-color: #555;
+}
+
+#peek-keybind-text.peek-keybind-text-active {
+  border-color: var(--dark-aqua);
+  background-color: #555;
+}
+
+/* Botão de reset */
+#reset-keybind-btn {
+  background-color: #444;
+  border: 2px solid #333;
+  border-radius: 5px;
+  color: #aaa;
+  font-size: 1rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#reset-keybind-btn:hover {
+  background-color: #555;
+  border-color: var(--dark-aqua);
+  color: #fff;
+}
+
+/* Feedback message */
+#keybind-feedback {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.6rem;
+  font-size: 0.7rem;
+  transition: opacity 0.2s;
+}
+
+#keybind-feedback.success {
+  color: #55ff55;
+}
+
+#keybind-feedback.warning {
+  color: #ffaa00;
+}
+
+/* Slider de opacidade */
+#opacity-control {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+#opacity-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 180px;
+  height: 8px;
+  background: #444;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+#opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--dark-aqua);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#opacity-slider::-webkit-slider-thumb:hover {
+  background: var(--aqua);
+  transform: scale(1.1);
+}
+
+#opacity-value {
+  min-width: 40px;
+  text-align: center;
+  color: #ccc;
+}
+
+/* Dropdown customizado de modo de jogo */
+.custom-dropdown {
+  position: relative;
+  width: fit-content;
+  user-select: none;
+}
+
+.dropdown-selected {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.7rem;
+  background-color: #6d6d6d;
+  border: 2px solid #333;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dropdown-selected:hover {
+  border-color: #555;
+}
+
+.custom-dropdown.open .dropdown-selected {
+  border-color: var(--dark-aqua);
+  background-color: #555;
+}
+
+.dropdown-selected .dropdown-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.dropdown-selected .dropdown-text {
+  font-family: 'Reddit Mono', sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 2px 2px 1px #111;
+}
+
+.dropdown-selected .dropdown-arrow {
+  font-size: 0.6rem;
+  color: #aaa;
+  margin-left: 0.4rem;
+  transition: 0.2s;
+}
+
+.custom-dropdown.open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background-color: #555;
+  border: 2px solid #333;
+  border-radius: 5px;
+  overflow: hidden;
+  display: none;
+  z-index: 50;
+}
+
+.custom-dropdown.open .dropdown-options {
+  display: block;
+}
+
+.dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.dropdown-option:hover {
+  background-color: #666;
+}
+
+.dropdown-option.selected {
+  background-color: #4a4a4a;
+}
+
+.dropdown-option.selected::after {
+  content: '✓';
+  margin-left: auto;
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+.dropdown-option img {
+  width: 22px;
+  height: 22px;
+}
+
+.dropdown-option span {
+  font-family: 'Reddit Mono', sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+  text-shadow: 2px 2px 1px #111;
+}
+
+/* Dropdown de submodo (sem ícone) */
+#subMode-dropdown .dropdown-selected {
+  min-width: 100px;
+}
+
+#subMode-dropdown .dropdown-options {
+  min-width: 100px;
+}
+
+/* Dropdowns de modo lado a lado */
+#gameMode-dropdowns {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Jogadores destacados */
+#highlighted-players-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+#highlighted-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+#highlighted-add-wrapper {
+  flex: 1;
+  display: flex;
+  gap: 0.3rem;
+}
+
+#highlighted-player-input {
+  flex: 1;
+  font-family: 'Reddit Mono', monospace;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.55rem;
+  background-color: rgba(30, 30, 30, 0.8);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-app-region: no-drag;
+  user-select: text;
+}
+
+#highlighted-player-input:focus {
+  border-color: var(--dark-aqua);
+}
+
+#highlighted-player-input::placeholder {
+  color: #666;
+}
+
+#add-highlighted-btn {
+  font-family: 'Reddit Mono', monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 0 0.6rem;
+  background-color: var(--dark-aqua);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#add-highlighted-btn:hover {
+  background-color: #00cccc;
+}
+
+#add-highlighted-btn:active {
+  transform: scale(0.95);
+}
+
+#highlighted-search-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: rgba(30, 30, 30, 0.8);
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 0 0.4rem;
+  transition: border-color 0.2s;
+}
+
+#highlighted-search-wrapper:focus-within {
+  border-color: var(--dark-aqua);
+}
+
+.search-icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+#highlighted-search-input {
+  font-family: 'Reddit Mono', monospace;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.4rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  width: 80px;
+}
+
+#highlighted-search-input::placeholder {
+  color: #666;
+}
+
+.highlighted-count {
+  font-size: 0.65rem;
+  color: #666;
+  margin-left: auto;
+}
+
+#highlighted-players-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+#highlighted-players-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#highlighted-players-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#highlighted-players-list::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 2px;
+}
+
+.highlighted-player-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: rgba(200, 80, 80, 0.3);
+  border: 1px solid rgba(200, 80, 80, 0.5);
+  border-radius: 4px;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.75rem;
+  color: #ff9999;
+}
+
+.highlighted-player-tag span {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.highlighted-player-tag span:hover {
+  color: #fff;
+}
+
+.remove-highlighted-btn {
+  background: none;
+  border: none;
+  color: #ff6666;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.remove-highlighted-btn:hover {
+  color: #ff3333;
+}
+
+#highlighted-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+#highlighted-actions button {
+  flex: 1;
+  font-family: 'Minecraftia', monospace;
+  font-size: 0.65rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #bebebe;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#highlighted-actions button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+#clear-highlighted-btn:hover {
+  background-color: rgba(220, 74, 74, 0.2);
+  border-color: rgba(220, 74, 74, 0.5);
+  color: #ff6666;
+}
+
+/* Modal de confirmação */
+.confirm-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border-radius: 6px;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.confirm-modal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.confirm-modal-content {
+  background: rgb(30, 30, 30);
+  border: 1px solid var(--dark-aqua);
+  border-radius: 6px;
+  padding: 1rem;
+  text-align: center;
+  min-width: 200px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.confirm-modal-title {
+  font-size: 0.85rem;
+  color: var(--aqua);
+  margin: 0 0 0.4rem 0;
+}
+
+.confirm-modal-message {
+  font-size: 0.7rem;
+  color: #999;
+  margin: 0 0 1rem 0;
+}
+
+.confirm-modal-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.confirm-btn-cancel,
+.confirm-btn-confirm {
+  font-family: 'Minecraftia', monospace;
+  font-size: 0.65rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.confirm-btn-cancel {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #bebebe;
+}
+
+.confirm-btn-cancel:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.confirm-btn-confirm {
+  background-color: rgba(220, 74, 74, 0.3);
+  color: #ff6666;
+  border: 1px solid rgba(220, 74, 74, 0.5);
+}
+
+.confirm-btn-confirm:hover {
+  background-color: rgba(220, 74, 74, 0.5);
+  color: #fff;
+}
+
+/* Toggle with loader */
+.toggle-with-loader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-loader {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #3a3a3a;
+  border-top-color: var(--dark-aqua);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.toggle-loader.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  -webkit-app-region: no-drag;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-switch input:disabled + .toggle-slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #3a3a3a;
+  border: 1px solid #555;
+  transition: 0.25s;
+  border-radius: 22px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: '';
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #777;
+  transition: 0.25s;
+  border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: var(--dark-aqua);
+  border-color: var(--dark-aqua);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+  transform: translateX(18px);
+  background-color: #fff;
+}

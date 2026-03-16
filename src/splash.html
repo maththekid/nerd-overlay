@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self';">
+    <title>Nerd Overlay</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/splash.css">
+</head>
+
+<body>
+    <div id="splash-container">
+        <div id="splash-content">
+            <div id="logo-container">
+                <img id="splash-logo" src="assets/images/nerd.png" alt="Nerd Overlay">
+            </div>
+
+            <div id="app-info">
+                <h1 id="app-title">Nerd Overlay</h1>
+                <p id="app-version"></p>
+            </div>
+
+            <div id="loading-section">
+                <p id="loading-text">Verificando acesso<span
+                        class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./frontend/splash.js"></script>
+</body>
+
+</html>
